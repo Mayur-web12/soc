@@ -106,3 +106,6 @@ All three alerts are encrypted and all three alerts were triggered by a blacklis
 
 j. Even though you have examined all the alerts in Sguil related to an attack on a Windows host on 3-19-2019, 
 there may be additional related information available in Kibana. Close Sguil and launch Kibana from the desktop.
+
+# Result
+Successfully investigated an attack on a Windows host using Sguil, Wireshark and Kibana. Examined IDS alerts, analyzed network traffic, identified suspicious executable files and investigated malware using SHA-256 hash analysis.
