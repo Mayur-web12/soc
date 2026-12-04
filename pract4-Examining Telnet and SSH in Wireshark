@@ -27,18 +27,12 @@ b. Open a terminal window and start Wireshark.
 
 c. Start a Wireshark capture on the Loopback: lo interface.
 
-d. Open another terminal window. Start a Telnet session to the localhost. 
-Enter username analyst and password cyberops when prompted. Note that it may 
-take several minutes for the “connected to localhost” and login prompt to appear.
->> [root@secOps ~]# telnet localhost
-Trying ::1...
-Connected to localhost.
-Escape character is '^]'.
-Linux 4.10.10-1-ARCH (unallocated.barefruit.co.uk) (pts/12)
-secOps login: analyst
-Password:
-Last login: Fri May 28 10:50:52 from localhost.localdomain
-[root@secOps ~]#
+d. Open another terminal window and start a Telnet session to localhost.
+>> telnet localhost
+Enter the following credentials when prompted:
+Username: analyst
+Password: cyberops
+Wait for the connection to localhost and the login prompt to appear.
 
 e. Stop the Wireshark capture after you have provided the user credentials.
 
