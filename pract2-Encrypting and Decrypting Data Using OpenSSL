@@ -16,56 +16,63 @@ messages using the AES-256 encryption algorithm.
 
 ## Procedure
 
-### Step 1: Create a text file
+# Step 1: Create a working directory and enter it:
 
->> echo "This is a sample message for OpenSSL encryption." > Original.txt
+>> mkdir EncDecTool
 
-### Step 2: Display the original file
+>> cd EncDecTool
+
+# Step 3: Create sample text files
 
 >> cat Original.txt
+# This is a sample confidential original message
 
+# Step 4: Confirm the files created or not:
+>> ls
+Original.txt
 
-### Step 3: Encrypt the text file
+# Step 5: Encrypt the text file
 
->> openssl enc -aes-256-cbc -in Original.txt -out BinaryEnc.enc
-
+>> openssl aes-256-cbc -in OrgData.txt -out BinaryEnc.enc
+>> ls
 
 Enter a password and confirm it when prompted.
 
-### Step 4: Display the encrypted file
+# Step 6: Display the encrypted file
 
 >> cat BinaryEnc.enc
 
-
 **Observation:** The output appears as unreadable symbols because the encrypted file contains binary data.
 
-### Step 5: Decrypt the encrypted file
+# Step 7: Decrypt the encrypted file
 
->> openssl enc -d -aes-256-cbc -in BinaryEnc.enc -out Binary2org.txt
+>> openssl aes-256-cbc -d -in BinaryEnc.enc -out Binary2org.txt
 
 Enter the same password used during encryption.
 
-### Step 6: Display the decrypted file
+# Step 6: Display the decrypted file
 
 >> cat Binary2org.txt
 
 **Observation:** The original message is displayed correctly after decryption.
 
-### Step 7: Encrypt using Base64 encoding
+# Step 7: Encrypt using Base64 encoding
 
->> openssl enc -aes-256-cbc -a -in Original.txt -out BinaryEncBase64.enc
+>> openssl aes-256-cbc -a -in OrgData.txt -out BinaryEncBase64.enc
 
 The `-a` option represents Base64 encoding.
 
-### Step 8: Decrypt the Base64-encoded encrypted file
+# Step 8: Display the decrypted content:
 
->> openssl enc -d -aes-256-cbc -a -in BinaryEncBase64.enc -out Binary2orgBase64.txt
+>> cat BinaryEncBase64.enc
 
+# Step 9: Decrypt the Base64-encoded encrypted file
 
-Display the decrypted content:
+>> openssl aes-256-cbc -a -d -in BinaryEncBase64.enc -out Binary2orgBase64.txt
 
+# step 10: displaying content
 >> cat Binary2orgBase64.txt
 
-
 ## Result
-Successfully encrypted and decrypted a text file using OpenSSL with AES-256 encryption. The original message was recovered correctly.
+Successfully encrypted and decrypted a text file using OpenSSL with AES-256 encryption. 
+The original message was recovered correctly.
