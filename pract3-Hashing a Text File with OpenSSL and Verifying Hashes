@@ -1,73 +1,93 @@
 # Practical No. 3
 
-## Aim
+# Title
+Hashing a Text File with OpenSSL and Verifying Hashes
+
+# Aim
 To generate a SHA-256 hash of a text file using OpenSSL and verify its integrity by comparing hash values.
 
-## Software Requirements
-1. Kali Linux
+# Software Requirements
+1. Kali Linux Virtual Machine
 2. OpenSSL
 3. Terminal
 
-## Theory
-Hashing is a process of converting data into a fixed-length hash value using a cryptographic hash function.
+# Theory
+Cryptographic hash functions are used to verify file integrity and check whether a file has been altered during network transfer.
 
-SHA-256 is a cryptographic hash algorithm that generates a 256-bit hash value.
+OpenSSL is a cryptographic toolkit that performs various digest operations.
 
-Hashing is used to verify file integrity and detect unauthorized modifications. If the contents of a file change, its hash value will normally change.
+SHA-256 is a cryptographic hash algorithm that generates a 256-bit hash value. If the file content changes, its hash value will also change.
 
-## Procedure
+# Procedure
 
-### Step 1: Create a text file
+# Step 1: Create a working directory
 
-```bash
-echo "This is a sample file for hash verification." > data.txt
-```
+>> mkdir hashing
 
-### Step 2: Display the file
+# Step 2: Enter the directory
 
-```bash
-cat data.txt
-```
+>> cd hashing
 
-### Step 3: Generate the SHA-256 checksum
+# Step 3: Create a text file
 
-```bash
-openssl dgst -sha256 data.txt
-```
+>> cat > data.txt
+Type the following content:
 
-### Step 4: Save the checksum in a file
+This is my secure data file
 
-```bash
-openssl dgst -sha256 -out data.sha256 data.txt
-```
+Press **Ctrl + D** to save the file.
 
-### Step 5: Display the saved checksum
+# Step 4: Check the created file
 
-```bash
-cat data.sha256
-```
+>> ls
 
-### Step 6: Generate the hash again
+Output:
 
-```bash
-openssl dgst -sha256 data.txt
-```
+data.txt
 
-Compare the newly generated hash with the saved checksum.
+# Step 5: Generate the SHA-256 checksum
 
-### Step 7: Modify the original file
+>> openssl sha256 data.txt
 
-```bash
-echo "Modified content." >> data.txt
-```
+This command generates the SHA-256 hash of the file.
 
-### Step 8: Verify the modified file
+# Step 6: Save the checksum in a file
 
-```bash
-openssl dgst -sha256 data.txt
-```
+>> openssl sha256 -out data.sha256 data.txt
 
-**Observation:** The newly generated hash differs from the original hash because the file contents have changed.
+This command saves the generated checksum in `data.sha256`.
+
+# Step 7: Display the saved checksum
+
+>> cat data.sha256
+
+**Observation:** The saved checksum displays the SHA-256 algorithm, filename and hash value.
+
+# Step 8: Modify the original file
+
+>> vi data.txt
+
+Add or modify the content:
+
+This is my secure data file
+This is modified data file
+
+Save and exit by pressing `Esc`, typing `:wq` and pressing Enter.
+
+# Step 9: Generate the checksum again
+
+>> openssl sha256 data.txt
+
+**Observation:** The newly generated hash is different because the file content has been modified.
+
+# Step 10: Compare the original checksum
+
+>> cat data.sha256
+
+Compare the saved original hash with the newly generated hash.
+
+- If both hash values match, file integrity is verified.
+- If both hash values do not match, the file has been modified.
 
 ## Result
 Successfully generated a SHA-256 hash using OpenSSL and verified file integrity by comparing hash values before and after modification.
