@@ -1,48 +1,56 @@
 # Practical No. 2
 
-## Aim
-To encrypt and decrypt a text file using OpenSSL with AES-256 encryption in Kali Linux.
+## Title
+Encrypting and Decrypting Data Using OpenSSL
 
-## Software Requirements
+# Aim
+To encrypt and decrypt text messages using OpenSSL with AES-256 encryption in Kali Linux.
+
+# Software Requirements
 1. Kali Linux Virtual Machine
-2. OpenSSL
-3. Terminal
+2. Internet Access
+3. OpenSSL
 
-## Theory
+# Theory
 OpenSSL is an open-source toolkit used for cryptographic operations and TLS/SSL protocols.
+In this practical, OpenSSL is used to encrypt and decrypt text messages using the AES-256 encryption algorithm.
 
-In this practical, OpenSSL is used to encrypt and decrypt text 
-messages using the AES-256 encryption algorithm.
+# Procedure
 
-## Procedure
+# Step 1: Create a working directory
 
-# Step 1: Create a working directory and enter it:
+>> mkdir EncDec
 
->> mkdir EncDecTool
+# Step 2: Enter the directory
 
->> cd EncDecTool
+>> cd EncDec
 
-# Step 3: Create sample text files
+# Step 3: Create a text file
 
->> cat Original.txt
-# This is a sample confidential original message
+>> cat > OrgData.txt
 
-# Step 4: Confirm the files created or not:
+Type the following message:
+
+#This is Original data file
+
+Press **Ctrl + D** to save the file.
+
+# Step 4: Check the created file
 >> ls
-Original.txt
+Output:
+OrgData.txt
 
 # Step 5: Encrypt the text file
 
 >> openssl aes-256-cbc -in OrgData.txt -out BinaryEnc.enc
->> ls
 
-Enter a password and confirm it when prompted.
+Enter a password and confirm it when prompted. Remember the password.
 
 # Step 6: Display the encrypted file
 
 >> cat BinaryEnc.enc
 
-**Observation:** The output appears as unreadable symbols because the encrypted file contains binary data.
+**Observation:** The file displays unreadable symbols because OpenSSL generates encrypted binary data.
 
 # Step 7: Decrypt the encrypted file
 
@@ -50,29 +58,38 @@ Enter a password and confirm it when prompted.
 
 Enter the same password used during encryption.
 
-# Step 6: Display the decrypted file
+# Step 8: Display the decrypted file
 
 >> cat Binary2org.txt
 
 **Observation:** The original message is displayed correctly after decryption.
 
-# Step 7: Encrypt using Base64 encoding
+# Step 9: Encrypt using Base64 encoding
 
->> openssl aes-256-cbc -a -in OrgData.txt -out BinaryEncBase64.enc
+>> openssl aes-256-cbc -a -in OrgData.txt -out Base64Enc.enc
 
-The `-a` option represents Base64 encoding.
+Enter and confirm the password.
 
-# Step 8: Display the decrypted content:
+The `-a` option encodes the encrypted output using Base64, making it readable as text.
 
->> cat BinaryEncBase64.enc
+# Step 10: Display the Base64 encrypted file
 
-# Step 9: Decrypt the Base64-encoded encrypted file
+>> cat Base64Enc.enc
 
->> openssl aes-256-cbc -a -d -in BinaryEncBase64.enc -out Binary2orgBase64.txt
+**Observation:** The encrypted content is displayed in readable Base64 characters.
 
-# step 10: displaying content
->> cat Binary2orgBase64.txt
+# Step 11: Decrypt the Base64 encrypted file
 
-## Result
-Successfully encrypted and decrypted a text file using OpenSSL with AES-256 encryption. 
-The original message was recovered correctly.
+>> openssl aes-256-cbc -a -d -in Base64Enc.enc -out Base64_2org.txt
+
+Enter the same password used during encryption.
+
+# Step 12: Display the decrypted content
+
+>> cat Base64_2org.txt
+
+**Observation:** The original message is displayed correctly after decryption.
+
+# Result
+Successfully encrypted and decrypted text messages using OpenSSL with AES-256 encryption in Kali Linux. 
+The original message was recovered correctly using the same password.
