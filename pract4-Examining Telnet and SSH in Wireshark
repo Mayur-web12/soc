@@ -1,132 +1,127 @@
 # Practical No. 4
-
-## Title
 Examining Telnet and SSH in Wireshark
 
-## Aim
-To capture and examine Telnet and SSH sessions 
-using Wireshark and compare their data transmission.
+# Aim
+To capture and examine Telnet and SSH sessions using Wireshark and compare the transmitted data.
 
-## Software Requirements
+# Software Requirements
 1. CyberOps Workstation Virtual Machine
 2. Wireshark
-3. Terminal
-4. Telnet and SSH services
+3. Telnet and SSH
+4. Terminal
 
-## Theory
-Wireshark is a network protocol analyzer used to capture and examine network packets.
+# Theory
+Telnet and SSH are protocols used for remote login. Telnet transmits data in plaintext, 
+whereas SSH encrypts the transmitted data. Wireshark is used to capture and examine network traffic.
 
-**Telnet** is a remote login protocol that transmits data in plaintext.
-Therefore, usernames, passwords, and session information may be visible during packet analysis.
+# Procedure
 
-**SSH (Secure Shell)** is a secure remote login protocol that encrypts 
-transmitted data and protects it from unauthorized viewing.
+# Part 1: Examine a Telnet Session with Wireshark
 
-## Part 1: Capture and Examine a Telnet Session
+# Step 1: Start the CyberOps Workstation VM.
 
-### Step 1: Start the Virtual Machine
-Start the CyberOps Workstation VM and open the terminal.
+Log in using the following credentials:
 
-### Step 2: Start Wireshark
+Username: `analyst`
 
-```bash
-wireshark &
-```
+Password: `cyberops`
 
-### Step 3: Start Packet Capture
-Open Wireshark and select the Loopback (lo) interface. Start capturing packets.
+# Step 2: Open a terminal and start Wireshark.
 
-### Step 4: Establish a Telnet Connection
+>> wireshark &
 
-Open another terminal and execute:
+# Step 3: Start packet capture.
 
-```bash
-telnet localhost
-```
+Select the Loopback (`lo`) interface in Wireshark and start capturing packets.
 
-Enter the lab credentials when prompted:
+# Step 4: Start a Telnet session.
 
-Username: analyst
+Open another terminal and enter:
 
-Password: cyberops
+>> telnet localhost
 
-### Step 5: Stop Capture
-After entering the credentials, stop the Wireshark capture.
+# Step 5: Enter login credentials.
 
-### Step 6: Apply the Telnet Filter
+Username: `analyst`
 
-```text
-telnet
-```
+Password: `cyberops`
+
+Wait for the localhost connection and login prompt.
+
+# Step 6: Stop packet capture.
+
+Stop the Wireshark capture after entering the credentials.
+
+# Step 7: Apply the Telnet filter.
+
+Enter the following filter in Wireshark:
+
+>> telnet
 
 Click Apply.
 
-### Step 7: Follow TCP Stream
-Right-click a Telnet packet and select:
+# Step 8: Follow TCP Stream.
+
+Right-click one of the Telnet packets and select:
 
 Follow → TCP Stream
 
-### Observation
-The Telnet session is displayed in plaintext, including the login information. 
-Duplicate username characters may appear because of Telnet echo behavior.
+**Observation:** The entire Telnet session is displayed in plaintext, including the password. 
+The username may appear with duplicate characters due to the Telnet echo setting.
 
-### Step 8: Exit Telnet
+# Step 9: Exit the Telnet session.
 
-```bash
-exit
-```
+Close the Follow TCP Stream window and enter:
 
-## Part 2: Capture and Examine an SSH Session
+>> exit
 
-### Step 1: Start a New Capture
-Start another Wireshark capture using the Loopback (lo) interface.
 
-### Step 2: Establish an SSH Connection
+## Part 2: Examine an SSH Session with Wireshark
 
-```bash
-ssh localhost
-```
+# Step 1: Start a new Wireshark capture.
 
-If prompted, type:
+Select the Loopback (`lo`) interface and start capturing packets.
 
-```text
+# Step 2: Establish an SSH connection.
+
+Open a terminal and enter:
+>> ssh localhost
+
+# Step 3: Accept the connection.
+
+When prompted, enter:
 yes
-```
 
-Enter the lab password when requested.
-
-### Step 3: Stop Capture
-Stop the Wireshark capture after completing the SSH login.
-
-### Step 4: Apply the SSH Filter
+Enter the password when requested:
 
 ```text
-ssh
+cyberops
 ```
+
+# Step 4: Stop packet capture.
+
+Stop the Wireshark capture.
+
+# Step 5: Apply the SSH filter.
+
+Enter the following filter:
+>> ssh
 
 Click Apply.
 
-### Step 5: Follow TCP Stream
-Right-click an SSHv2 packet and select:
+# Step 6: Follow TCP Stream.
+
+Right-click one of the SSHv2 packets and select:
 
 Follow → TCP Stream
 
-### Observation
-The SSH session data is encrypted and cannot be read as plaintext in the captured stream.
+**Observation:** The SSH session data is encrypted and unreadable. 
+Unlike Telnet, the transmitted data is not displayed in plaintext.
 
-### Step 6: Close Wireshark
+# Step 7: Close Wireshark.
+
 Close the Follow TCP Stream window and exit Wireshark.
 
-## Comparison Between Telnet and SSH
-
-| Telnet | SSH |
-|---|---|
-| Data is transmitted in plaintext. | Data is encrypted. |
-| Credentials may be visible. | Credentials are protected by encryption. |
-| Less secure for remote login. | Provides secure remote login. |
-| Uses Telnet protocol. | Uses Secure Shell protocol. |
-
 ## Result
-Successfully captured and examined Telnet and SSH sessions using Wireshark.
-Telnet data was visible in plaintext, whereas SSH data was encrypted and
-unreadable in the captured stream.
+Successfully captured and examined Telnet and SSH sessions using Wireshark. 
+Telnet data was visible in plaintext, whereas SSH data was encrypted and unreadable.
