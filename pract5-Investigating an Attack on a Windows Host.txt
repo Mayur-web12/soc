@@ -1,0 +1,108 @@
+Practical 5
+
+Introduction
+
+This lab is based on an exercise from the website Malware-Traffic-Analysis.net, 
+which is an excellent resource for learning how to analyze network and host attacks.
+
+In this practical, Sguil is used to check IDS alerts and gather more information 
+about the series of events related to an attack on a Windows host.
+
+Q. Examine the First IDS Alert
+In Sguil, click the first alert dated 19-03-2019 (Alert ID 5.439).
+Check the following checkboxes:
+
+>> Show Packet Data
+
+>> Show Rule
+
+Examine the packet header information and IDS signature rule related to the alert. 
+Right-click the Alert ID and pivot to Wireshark.
+
+Based on the information derived from this initial alert, answer the following questions:
+
+a What was the source IP address and port number and destination IP address and port number?
+Source: 10.0.90.215:52609, 
+Destination: 10.0.90.9:53 
+
+1 What type of protocol and request or response was involved?
+UDP, Dynamic DNS, update and response 
+
+2 What is the IDS alert and message?
+Alert udp $EXTERNAL_NET any -> $HOME_NET 53, msg: “ET POLICY DNS Update from External net 
+
+3 Do you think this alert was the result of an IDS misconfiguration or a legitimate suspicious communication?
+This alert may be the result of a misconfiguration in the IDS because the DNS request was a 
+Dynamic DNS update from an internal host to a DNS server on the internal network and not 
+from an external network to the internal network. 
+
+4 What is the hostname, domain name, and IP address of the source host in the DNS update?
+Bobby-Tiger-PC, littletigers.info, 10.0.90.215&#x20;
+
+b. In Sguil, select the second of the alerts on 3-19-2019. Right click the Alert ID 5.440 and select Transcript.
+From the transcript answer the following questions: 
+1 What is the source and destination IP address and port numbers?
+Source 10.0.90.215:49204 and Destination 209.141.34.8:80 
+
+2 Looking at the request (blue) what was the request for?
+GET /test1.exe Looking at the reply (red) many files will reveal their 
+file signature in the initial few characters of the file when viewed as text. 
+File signatures help identify the type of file that is represented. 
+Use a web browser to search for a list of common file signatures. 
+
+3 What is the initial few characters of the file file. Search for this file signature to 
+find out what type of file was downloaded in the data?
+The initial characters of this fiel is MZ, a Windows executable .exe or .dll file
+
+c. Close the transcript. Use Wireshark to export the executable file for malware 
+analysis (File > Export Objects > HTTP…). Save the file to the analyst’s home folder.
+
+d. Open a terminal in Security Onion VM and create a SHA256 hash from the exported file. 
+Use the following command:
+analyst@SecOnion:~$ sha256sum test1.exe
+2a9b0ed40f1f0bc0c13ff35d304689e9cadd633781cbcad1c2d2b92ced3f1c85 test1.exe
+
+e. Copy the file hash and submit it to the Cisco Talos file reputation center 
+at https://talosintelligence.com/talos_file_reputation.
+
+1 Did Talos recognize the file hash and identify it as malware? If so, what kind of malware?
+Yes, win32 trojan-spy-agent
+
+f. In Sguil select the alert with Alert ID 5.480 and the Event Message Remcos RAT Checkin 23. 
+Notice that the IDS signature has detected the Remcos RAT based on the 
+binary hex codes at the beginning of communication.
+
+g. Right click the Alert ID and select Transcript. 
+Scroll through the transcript and answer the following questions:
+
+Q. What is the destination port of the communication? Is it a well-known port?
+The destination port is 2404 and it is not a well-known port. Is the communication readable or is it encrypted?
+It is encrypted
+
+Q. Do some online research on Remcos RAT Checkin 23. What does Remcos stand for?
+Remote control and surveillance software  What type of communication do you think was being transmitted?
+A keylogger possibly sending keystroke information to a C2C server
+
+Q. What type of encryption and obfuscation was used to bypass detection?
+Remcos RAT uses multiple packers, base64 encoding and RC4 encryption 
+to bypass detection and throw off security analysts h. Using Sguil and the remaining alerts from 3-19-2019, locate the second executable file that was downloaded and check to see if it is known malware.&#x20;
+
+Q. What Alert IDs alert to a second executable file being downloaded?
+Answers may vary. In this example, 5.483, 5.485, 5.497, 5.509, 5.521, 5.533 
+From which server IP address and port number was the file downloaded from?
+217.23.14.81:80
+
+Q. What is the name of the file that was downloaded?
+F4.exe 
+Create a SHA256 hash of the file and submit the hash online at Cisco Talos 
+File Reputation Center to see if it matches known malware. Is the executable file known malware and if so, what type? 
+What is the AMP DETECTION NAME?
+>> Yes, PE32 executable, trojan downloader Win.Dropper.Cridex::1201 
+
+i. Examine the remaining three alerts from 3-19-2019 by looking at the header information in Show Packet Data, the IDS signature in Show Rule, and the Alert ID Transcripts.&#x20;
+
+Q How are all three alerts related?
+All three alerts are encrypted and all three alerts were triggered by a blacklisted malicious SSL certificate – Dridex 
+
+j. Even though you have examined all the alerts in Sguil related to an attack on a Windows host on 3-19-2019, 
+there may be additional related information available in Kibana. Close Sguil and launch Kibana from the desktop.

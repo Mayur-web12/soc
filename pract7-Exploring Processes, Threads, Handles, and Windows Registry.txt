@@ -1,0 +1,206 @@
+Practical No. 7 – Exploring Processes, Threads, Handles, and Windows Registry
+
+# Aim
+To explore processes, threads, handles, and Windows Registry 
+using Process Explorer in the Windows Sysinternals Suite.
+
+# Software Requirements
+- Windows Operating System
+- Windows Sysinternals Suite
+- Process Explorer (procexp.exe)
+- Registry Editor (regedit)
+
+# Theory
+A process is a program or application in execution. A thread is a unit of
+execution within a process. A handle is a reference to an object or resource managed by the operating system.
+
+The Windows Registry is a hierarchical database that stores configuration settings 
+for the operating system, hardware, software, and users. Process Explorer is a 
+tool in the Windows Sysinternals Suite used to examine active processes, threads, and handles.
+
+# Procedure
+Part 1: Exploring Processes
+In this part, you will explore processes using Process 
+Explorer in the Windows Sysinternals Suite. 
+You will also start and observe a new process.
+
+Step 1: Download Windows Sysinternals Suite.
+
+a) Navigate to the following link to download Windows Sysinternals Suite:
+https://technet.microsoft.com/en-us/sysinternals/bb842062.aspx
+
+b) After the download is completed, extract the files from the folder.
+
+c) Leave the web browser open for the following steps.
+
+Step 2: Explore an active process.
+
+a) Navigate to the SysinternalsSuite folder containing all the extracted files.
+
+b) Open procexp.exe. Accept the Process Explorer License Agreement when prompted.
+
+c) Process Explorer displays a list of currently active processes.
+
+d) To locate the web browser process, drag the Find Window's Process 
+icon into the opened web browser window. Microsoft Edge was used in this example.
+
+e) The Microsoft Edge process can be terminated in Process Explorer. 
+Right-click the selected process and select Kill Process. Click OK to continue.
+
+Question: What happened to the web browser window when the process is killed?
+
+Answer: The web browser stopped running and its window closed.
+
+Step 3: Start another process.
+
+a) Open a Command Prompt. (Start → Search for Command Prompt → Select Command Prompt.)
+
+b) Drag the Find Window's Process icon into the Command Prompt window and locate the 
+highlighted Command Prompt process in Process Explorer.
+
+c) The process for Command Prompt is cmd.exe. Its parent process is explorer.exe. 
+The cmd.exe process has a child process named conhost.exe.
+
+d) Navigate to the Command Prompt window. Start a ping command at the prompt and 
+observe the changes under the cmd.exe process.
+
+Question: What happened during the ping process?
+
+Answer: PING.EXE opened under the cmd.exe process.
+
+e) As you review the list of active processes, you find that the child process conhost.exe 
+may be suspicious. To check for malicious content, right-click conhost.exe and select Check VirusTotal. 
+When prompted, click Yes to agree to the VirusTotal Terms of Service. Then click OK for the next prompt.
+
+f) Expand the Process Explorer window or scroll to the right until you see the VirusTotal column. 
+Click the link under the VirusTotal column. The default web browser opens with the results regarding 
+the malicious content of conhost.exe.
+
+g) Right-click the cmd.exe process and select Kill Process.
+
+Question: What happened to the child process conhost.exe?
+
+Answer: The child process conhost.exe also closed.
+
+Part 2: Exploring Threads and Handles
+In this part, you will explore threads and handles using Process Explorer (procexp.exe) 
+in the Windows Sysinternals Suite.
+
+A process has one or more threads. A thread is a unit of execution in a process. 
+A handle is an abstract reference to memory blocks or objects managed by an operating system.
+
+Step 1: Explore threads.
+
+a) Open a Command Prompt.
+
+b) In the Process Explorer window, right-click conhost.exe and select Properties. 
+Click the Threads tab to view the active threads for the conhost.exe process. 
+Click OK to continue if prompted by a warning dialog box.
+
+c) Examine the details of the thread.
+
+Question: What type of information is available in the Properties window?
+
+Answer:
+- Thread ID
+- Start time
+- Kernel time
+- User time
+- Cycles
+d) Click OK to continue.
+
+Step 2: Explore handles.
+
+a) In Process Explorer, click View → Lower Pane View → Handles to view the handles 
+associated with the conhost.exe process.
+
+Examine the handles.
+
+Question: What are the handles pointing to?
+
+Answer:
+- Files
+- Keys
+- Processes
+
+b) Close Process Explorer when finished.
+Part 3: Exploring Windows Registry
+The Windows Registry is a hierarchical database that stores most of the operating system 
+and desktop environment configuration settings.
+
+a) To access the Windows Registry, click Start → Search for regedit → Select Registry Editor. 
+Click Yes when asked to allow this app to make changes.
+
+The Registry Editor has five hives. These hives are at the top level of the registry.
+
+Five Windows Registry Hives:
+
+1. HKEY_CLASSES_ROOT: It is actually the Classes subkey of HKEY_LOCAL_MACHINE\Software\. 
+It stores information used by registered applications, such as file extension associations, 
+Programmatic Identifiers (ProgID), Class IDs (CLSID), and Interface IDs (IID).
+
+2. HKEY_CURRENT_USER: Contains the settings and configurations for the currently logged-in user.
+
+3. HKEY_LOCAL_MACHINE: Stores configuration information specific to the local computer.
+
+4. HKEY_USERS: Contains the settings and configurations for all users on the local computer.
+
+5. HKEY_CURRENT_CONFIG: Stores hardware information used at bootup by the local computer.
+
+b) In a previous step, you had accepted the EULA for Process Explorer. 
+Navigate to the EulaAccepted registry key for Process Explorer.
+
+Click to select:
+
+HKEY_CURRENT_USER → Software → Sysinternals → Process Explorer
+
+Scroll down to locate the key EulaAccepted. Currently, the value for the registry 
+key EulaAccepted is 0x00000001 (1).
+
+c) Double-click the EulaAccepted registry key. Currently, the Value data is set to 1. 
+The value of 1 indicates that the EULA has been accepted by the user.
+
+d) Change the value from 1 to 0 for Value data. The value of 0 indicates 
+that the EULA was not accepted. Click OK to continue.
+
+Question: What is the value for this registry key in the Data column?
+Answer: 0
+
+e) Open Process Explorer. Navigate to the folder where you downloaded Sysinternals. 
+Open the folder SysinternalsSuite and open procexp.exe.
+
+Question: When you open Process Explorer, what did you see?
+
+Answer: Nothing. The Process Explorer window does not open 
+normally because the EULA acceptance value was changed to 0.
+
+# Result
+Successfully explored processes, threads, and handles using 
+Process Explorer and examined the Windows Registry. 
+Also changed the EulaAccepted registry value and observed its effect on Process Explorer.
+
+How to perform this practical in the lab
+Follow this order during the practical exam.
+
+Part 1 – Exploring Processes
+1. Download and extract the Windows Sysinternals Suite.
+2. Open procexp.exe.
+3. Drag the Find Window's Process icon onto the browser window.
+4. Kill the browser process and observe that it closes.
+5. Open Command Prompt and locate cmd.exe in Process Explorer.
+6. Run ping 127.0.0.1 and observe PING.EXE under cmd.exe.
+7. Check conhost.exe using VirusTotal.
+8. Kill cmd.exe and observe that conhost.exe also closes.
+
+Part 2 – Exploring Threads and Handles
+1. Open Command Prompt.
+2. Right-click conhost.exe → Properties → Threads.
+3. Observe Thread ID, Start time, Kernel time, User time and Cycles.
+4. Select View → Lower Pane View → Handles.
+5. Observe handles pointing to files, keys and processes.
+
+Part 3 – Exploring Windows Registry
+1. Open Registry Editor using regedit.
+2. Navigate to HKEY_CURRENT_USER\Software\Sysinternals\Process Explorer.
+3. Find EulaAccepted and change its Value data from 1 to 0.
+4. Open procexp.exe again and observe the result.

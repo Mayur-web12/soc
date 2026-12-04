@@ -1,0 +1,69 @@
+# Practical No. 9 – Create Your Own Syslog Server, Configure Windows to Send Syslog Messages to a Syslog Server and Read Them
+
+# Aim
+To create and configure a Syslog Server, configure a Windows system to send 
+syslog messages to the server, and read the received messages.
+
+# Software Requirements
+- Windows Operating System
+- Syslog Watcher Manager
+- Syslog Watcher Server
+- SyslogGenerator
+- Administrator privileges
+
+# Theory
+Syslog is a standard protocol used to collect and manage log messages 
+from network devices and computer systems. A Syslog Server receives and 
+stores these messages for monitoring and troubleshooting.
+
+Syslog Watcher is a software application that allows administrators to receive,
+ view, analyze, and export syslog messages. By default, syslog commonly uses UDP port 514.
+
+#Procedure
+
+# First Steps
+
+1. Open Syslog Watcher Manager
+
+The Syslog Watcher Manager enables the administration and configuration of the Syslog Watcher Server. It also allows viewing, analyzing, and exporting collected syslog messages.
+
+2. Activate Enterprise License (Optional)
+
+Activate the Enterprise License if required. This step is optional.
+
+3. Add Network Interface
+
+To start receiving syslog messages, you need at least one network interface in the server configuration.
+
+If you have just installed Syslog Watcher, the basic interface for Syslog over UDP port number `514` 
+has already been added to the configuration.
+
+UDP port `514` works well for many default-configured originators. However, you may need to 
+add network interfaces that are more appropriate for your requirements.
+
+It is recommended to switch to Syslog over TLS if the originators support it.
+
+4. Start Syslog Watcher Server
+
+Using Command Prompt:
+
+a) From the Start menu, right-click "Command Prompt".
+
+b) Select "More" and then select "Run as Administrator".
+
+c) Type the following command to start the server:
+
+>> net start SWNGServer
+
+d) Type the following command to stop the server:
+
+>> net stop SWNGServer
+
+5. Get a Test Message
+
+To make sure that the network interfaces are configured correctly and the server can receive messages,
+ you can first get a test syslog message from "SyslogGenerator".
+
+# Result
+Successfully started and configured the Syslog Watcher Server and prepared it to receive
+ and view test syslog messages.

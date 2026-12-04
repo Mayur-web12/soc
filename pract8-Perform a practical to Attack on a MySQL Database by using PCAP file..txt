@@ -1,0 +1,82 @@
+# Practical No. 8 – Attack on a MySQL Database Using a PCAP File
+
+# Aim
+To analyze a SQL injection attack on a MySQL database 
+using a previously saved PCAP file in Wireshark.
+
+# Software Requirements
+- Linux Workstation VM
+- Wireshark
+- SQL_Lab.pcap file
+
+## Theory
+SQL injection is an attack in which an attacker inserts malicious SQL statements 
+into website input fields. These statements can manipulate 
+database queries and may allow unauthorized access to database information.
+
+A PCAP file stores captured network packets. Wireshark is a network packet 
+analyzer used to examine these packets and understand 
+the communication between an attacker and a target system.
+
+## Procedure
+
+# Part 1: Open the PCAP File and Follow the SQL Database Attacker
+
+In this part, you will use Wireshark to analyze network traffic. 
+You will open a previously saved network capture and examine a step-by-step 
+SQL injection attack against a MySQL database.
+
+Step 1: Open Wireshark and load the PCAP file.
+
+a) Start the Workstation VM.
+
+b) Browse to the Wireshark application and open it.
+
+c) In the Wireshark application, click "Open" in the middle of the application under Files.
+
+d) Open the `SQL_Lab.pcap` file.
+
+Question: What are the two IP addresses involved in this SQL injection 
+attack based on the information displayed?
+
+Answer:
+- Target IP address: `103.12.1.60`
+- Attacker IP address: Check the source IP address displayed in the Wireshark capture.
+
+Step 2: View the SQL Injection Attack.
+
+a) In this step, you will view the beginning of an attack.
+
+b) Within the Wireshark capture, right-click "Line 4" and select "Follow → HTTP Stream".
+
+Line 4 was chosen because it is a GET HTTP request. This helps you follow the data stream 
+as the application layer sees it and understand the query testing for SQL injection.
+
+c) Click "Find" and enter `1=1`. Search for this entry. When the text is located, 
+click "Cancel" in the Find text search box.
+
+d) The attacker has entered a query (`1=1`) into a UserID search box on the target `103.12.1.60` 
+to check whether the application is vulnerable to SQL injection.
+
+Instead of the application responding with a login failure message, it responded with a record from the database. The attacker has verified that an SQL command can be entered into the field and the database responds to it.
+
+The search string `1=1` creates an SQL condition that is always true. Therefore, the condition does not depend on the actual value entered in the field.
+
+e) Close the "Follow HTTP Stream" window.
+
+f) Click "Clear" to display the entire Wireshark conversation.
+
+# Result
+Successfully opened and analyzed the `SQL_Lab.pcap` file using Wireshark 
+and examined the initial stage of a SQL injection attack against a MySQL database.
+
+How to perform this practical in the lab
+Part 1 – Open and analyze the PCAP
+1. Start the Workstation VM.
+2. Open Wireshark.
+3. Click Open and select SQL_Lab.pcap.
+4. Check the source and destination IP addresses in the packet list.
+5. Right-click packet/Line 4 → Follow → HTTP Stream.
+6. Click Find, search for 1=1, and inspect the HTTP stream.
+7. Close the HTTP Stream window.
+8. Click Clear to display the full conversation again.

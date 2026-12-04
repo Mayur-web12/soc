@@ -1,0 +1,145 @@
+Practical No. 6 – Using Wireshark to Examine HTTP and HTTPS Traffic
+
+# Aim
+To capture and examine HTTP and HTTPS network traffic using tcpdump and Wireshark.
+Software Requirements
+- Linux Workstation VM
+- Wireshark
+- tcpdump
+- Web Browser
+- Internet Connection
+
+# Theory
+HTTP is an application-layer protocol used to transfer data between a web browser and a web server.
+ HTTP does not encrypt the exchanged data.
+
+HTTPS is the secure version of HTTP. It uses encryption through SSL/TLS to
+protect the exchanged data. Wireshark is used to capture and analyze network traffic. 
+It helps us understand the difference between readable HTTP traffic and encrypted HTTPS traffic.
+
+# Procedure
+
+Part 1: Capture and View HTTP Traffic
+
+a. Start tcpdump to capture HTTP traffic.
+1. Open the Terminal application in the Linux Workstation VM.
+2. Enter the following command:
+>> sudo tcpdump -i eth0 -s 0 -w httpdump.pcap
+
+3. Enter the password cyberops when prompted.
+
+Explanation of command options:
+- -i eth0 – Specifies the network interface.
+- -s 0 – Captures the complete packet.
+- -w httpdump.pcap – Saves captured traffic into a PCAP file.
+
+b. Generate HTTP traffic.
+1. Open the web browser from the launch bar.
+2. Navigate to:
+http://www.altoromutual.com/login.jsp
+3. Enter the following login details:
+   - Username: Admin
+   - Password: Admin
+4. Click the Login button.
+5. Log out and close the web browser.
+
+c. Stop the packet capture.
+1. Return to the Terminal window where tcpdump is running.
+2. Press CTRL + C to stop the packet capture.
+3. The captured traffic is saved in the httpdump.pcap file in the home directory of the analyst user.
+d. Open the captured file in Wireshark.
+1. Locate the httpdump.pcap file in the home directory.
+2. Double-click the file.
+3. In the Open With dialog box, select Wireshark.
+4. Click Open.
+e. Analyze HTTP traffic.
+
+1. In Wireshark, enter the following display filter:
+>> http
+
+2. Click Apply.
+3. Browse through the different HTTP messages.
+4. Select the POST message.
+5. In the lower packet details window, expand:
+HTML Form URL Encoded: application/x-www-form-urlencoded
+
+Question: What two pieces of information are displayed?
+Answer:
+1. uid – Username of Admin.
+2. passw – Password of Admin.
+Observation: HTTP traffic is not encrypted. Therefore,
+ the username and password can be viewed in readable format.
+
+6. Close the Wireshark application.
+
+Part 2: Capture and View HTTPS Traffic
+a. Start tcpdump to capture HTTPS traffic.
+1. Open the Terminal application.
+2. Enter the following command:
+>> sudo tcpdump -i eth0 -s 0 -w httpsdump.pcap
+
+
+3. Enter the password for the user when prompted.
+
+This command starts tcpdump and captures network traffic on the eth0 interface. 
+The captured traffic is saved in the httpsdump.pcap file.
+
+b. Generate HTTPS traffic.
+1. Open the web browser from the launch bar.
+2. Navigate to:
+>> www.securewebpage.com
+
+3. Log in using your username and password.
+
+c. Stop the packet capture.
+1. Return to the Terminal window.
+2. Press CTRL + C to stop capturing network traffic.
+3. The captured traffic is saved in the httpsdump.pcap file in the home directory.
+d. Open the captured file in Wireshark.
+1. Locate and open httpsdump.pcap using Wireshark.
+2. Expand the Wireshark capture window vertically.
+e. Analyze HTTPS traffic.
+
+1. Enter the following display filter:
+>> tcp.port == 443
+
+2. Click Apply.
+3. Browse through the different HTTPS messages.
+4. Select an Application Data message.
+5. In the lower packet details window, examine the packet sections.
+
+Question 1: What has replaced the HTTP section that was in the previous capture file?
+Answer: After the TCP section, there is a Secure Sockets Layer (SSL/TLS 1.2) section instead of HTTP.
+
+Question 2: Is the application data in a plaintext or readable format?
+Answer: No. The application data is encrypted using TLS 1.2 and cannot be viewed in readable format.
+
+Observation: HTTPS traffic is encrypted. Therefore, the actual 
+application data cannot be read directly in Wireshark.
+
+6. Close Wireshark and all open applications.
+
+Result
+Successfully captured and examined HTTP and HTTPS network traffic using 
+tcpdump and Wireshark. HTTP traffic displayed readable login information, 
+whereas HTTPS traffic displayed encrypted application data using TLS 1.2.
+
+How to perform this practical in the lab
+Follow this sequence during your practical exam.
+Part 1 – HTTP
+1. Open Terminal and start tcpdump using httpdump.pcap.
+2. Open the browser and visit the HTTP login page.
+3. Login with Admin / Admin, then log out.
+4. Return to Terminal and press CTRL + C.
+5. Open httpdump.pcap in Wireshark.
+6. Apply the http filter and select the POST packet.
+7. Expand HTML Form URL Encoded and identify uid and passw.
+
+Part 2 – HTTPS
+1. Start tcpdump using httpsdump.pcap.
+2. Open the HTTPS website and log in.
+3. Return to Terminal and press CTRL + C.
+4. Open httpsdump.pcap in Wireshark.
+5. Apply the tcp.port == 443 filter.
+6. Select an Application Data packet.
+7. Expand SSL/TLS 1.2 and observe Encrypted Application Data.
