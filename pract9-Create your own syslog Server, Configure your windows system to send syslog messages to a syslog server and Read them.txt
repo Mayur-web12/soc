@@ -66,4 +66,13 @@ To make sure that the network interfaces are configured correctly and the server
 
 # Result
 Successfully started and configured the Syslog Watcher Server and prepared it to receive
- and view test syslog messages.
+and view test syslog messages.
+
+How to perform the practical in the lab
+1. Open Syslog Watcher Manager.
+2. Check the network interface configuration. Confirm that UDP port 514 is available.
+3. Open Command Prompt as Administrator.
+4. Start the server using net start SWNGServer.
+5. Use SyslogGenerator to send a test message.
+6. Check Syslog Watcher to confirm that the test message is received.
+7. Stop the server using net stop SWNGServer when instructed.
