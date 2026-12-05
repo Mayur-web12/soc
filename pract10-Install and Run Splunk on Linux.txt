@@ -1,0 +1,126 @@
+# Practical No. 10 – Install and Run Splunk on Linux
+
+# Aim
+To install and run Splunk Enterprise on a Linux system and access 
+it through a web-based interface.
+
+# Software Requirements
+- Linux Operating System (Ubuntu, CentOS or Red Hat)
+- Splunk Enterprise
+- Minimum 2 GB RAM
+- 2 CPU cores recommended
+- Root or sudo privileges
+- Internet connection
+- Web Browser
+
+# Theory
+Splunk is a powerful platform used for searching, monitoring, and analyzing 
+machine-generated data through a web-based interface.
+
+It is commonly used in IT operations, security monitoring, application monitoring,
+and business analytics. Splunk collects and analyzes machine data and displays 
+the results through dashboards, reports, and visualizations.
+
+# Procedure
+
+# Step 1: Check the Prerequisites
+
+Before installing Splunk, ensure the following requirements:
+
+- A Linux distribution is installed, such as Ubuntu, CentOS, or Red Hat.
+- At least 2 GB of RAM and 2 CPU cores are recommended for basic Splunk setups.
+- Root or sudo privileges are available.
+- Ports `8000` (Web Interface) and `8089` (Management) are open.
+
+# Step 2: Download Splunk
+
+a) Open the Splunk official website:
+
+https://www.splunk.com/
+
+b) Select the Free Splunk Enterprise version or another preferred edition.
+
+c) Choose the correct package according to your Linux distribution:
+
+1. `.rpm` – For Red Hat, CentOS and Fedora.
+2. `.deb` – For Ubuntu and Debian.
+3. `.tgz` – For manual installation on Linux distributions.
+
+d) To download the Splunk package using the terminal, use the following command:
+
+>> wget -O splunk.tgz  "https://download.splunk.com/products/splunk/releases/9.0.3/linux/splunk-9.0.3-dd0128b1f8cd-Linux-x86_64.tgz"
+
+# Step 3: Navigate to the Downloads Folder
+
+a) Open the Terminal.
+
+b) Change the directory to the Downloads folder using the following command:
+
+>> cd Downloads
+
+
+# Step 4: Extract the Splunk Installation Files
+
+a) Extract the downloaded Splunk package into the `/opt` directory using the following command:
+
+>> tar xvzf splunk-9.2.1-78803f08aabb-Linux-x86_64.tgz -C /opt
+
+The `/opt` directory is a standard location in Linux for installing optional software packages.
+
+# Step 5: Navigate to the Splunk Program Directory
+
+After extracting the installation files, change to the Splunk program 
+directory using the following command:
+
+>> cd /opt/splunk/bin
+
+# Step 6: Start Splunk and Accept the License Agreement
+
+a) Run the following command to start the Splunk server and accept the license agreement:
+
+>> sudo ./splunk start --accept-license
+
+b) Splunk will prompt you to enter a username and password.
+
+c) Create a username and password. These login credentials 
+will be used later to access the Splunk web interface.
+
+d) After completing the setup, the terminal displays 
+the web address used to access the Splunk server.
+
+# Step 7: Access the Splunk Web Interface
+
+a) Open a web browser.
+
+b) Enter the following address:
+
+>> http://<your-server-ip>:8000
+
+
+c) The Splunk login page will appear.
+
+d) Enter the same username and password created during Step 6.
+
+e) Click "Sign In".
+
+# Step 8: Enable Splunk as a Service
+
+To ensure that Splunk starts automatically when the system boots,
+ run the following command:
+
+>> /opt/splunk/bin/splunk enable boot-start
+
+
+# Step 9: Check the Splunk Server Status
+
+To check whether Splunk is running, execute the following command:
+
+>> /opt/splunk/bin/splunk status
+
+If Splunk is running successfully, the status command displays that 
+the Splunk service is running.
+
+## Result
+Successfully installed and started Splunk Enterprise on Linux, 
+enabled it to start automatically during system boot, checked its status,
+ and accessed the Splunk web interface using a browser.
